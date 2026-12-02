@@ -789,7 +789,7 @@ ul {
   position: relative;
   display: block;
   min-height: 250px;
-  padding: 30px 30px 80px;
+  padding: 0 0 84px;
   border-radius: 10px;
   overflow: hidden;
   isolation: isolate;
@@ -799,22 +799,26 @@ ul {
   transition: transform 0.5s var(--ease);
 }
 
-.svc::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+/* Foto del trabajo arriba, texto limpio debajo (antes era una marca de agua que tapaba la letra) */
+.svc-pic {
+  display: block;
+  height: clamp(150px, 13vw, 190px);
+  margin-bottom: 26px;
   background: var(--img) center top / cover no-repeat;
-  opacity: 0.16;
-  filter: grayscale(1);
-  transition: opacity 0.5s, filter 0.5s;
+  filter: grayscale(0.35);
+  transition: filter 0.5s, transform 0.8s var(--ease);
+  transform-origin: center top;
 }
 
-.svc:hover { transform: translateY(-6px); }
+.svc h3,
+.svc p {
+  margin-left: 28px;
+  margin-right: 28px;
+}
 
-.svc:hover::before {
-  opacity: 0.3;
-  filter: none;
+@media (hover: hover) {
+  .svc:hover { transform: translateY(-6px); }
+  .svc:hover .svc-pic { filter: none; transform: scale(1.04); }
 }
 
 .svc h3 {
@@ -843,9 +847,13 @@ ul {
   transition: background-color 0.25s, color 0.25s;
 }
 
-.svc:hover .svc-arrow {
-  background: var(--ink);
-  color: var(--bg);
+.svc-arrow svg { width: 16px; height: 16px; }
+
+@media (hover: hover) {
+  .svc:hover .svc-arrow {
+    background: var(--ink);
+    color: var(--bg);
+  }
 }
 
 .svc-1 { grid-column: 1; grid-row: 1; margin-right: 8%; }
